@@ -3,6 +3,7 @@
 
 import json
 import os
+import urllib.parse
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,6 +28,8 @@ class Settings:
     options: DownloadOptions = field(default_factory=DownloadOptions)
     max_concurrent: int = 2
     auto_update: bool = True          # yt-dlp se actualiza solo (Bruno, sept. 2026)
+    legal_accepted: bool = False      # el aviso legal se enseña hasta que se acepta
+    watch_clipboard: bool = True      # ofrecer el enlace copiado al volver a la ventana
 
     @staticmethod
     def file() -> Path:
@@ -42,6 +45,8 @@ class Settings:
             "options": self.options.to_json(persistent_only=True),
             "max_concurrent": self.max_concurrent,
             "auto_update": self.auto_update,
+            "legal_accepted": self.legal_accepted,
+            "watch_clipboard": self.watch_clipboard,
         }
 
     @classmethod
@@ -59,6 +64,10 @@ class Settings:
             settings.max_concurrent = data["max_concurrent"]
         if isinstance(data.get("auto_update"), bool):
             settings.auto_update = data["auto_update"]
+        if isinstance(data.get("legal_accepted"), bool):
+            settings.legal_accepted = data["legal_accepted"]
+        if isinstance(data.get("watch_clipboard"), bool):
+            settings.watch_clipboard = data["watch_clipboard"]
         return settings
 
     @classmethod
@@ -146,3 +155,16 @@ def extract_urls(text: str) -> list[str]:
     parts = text.replace(",", " ").split()
     cleaned = (p.strip("<>\"'") for p in parts)
     return [p for p in cleaned if p.startswith(("http://", "https://"))]
+
+
+def link_from_argument(raw: str) -> str | None:
+    """`linvideo:https://…`, `linvideo://https://…`, `linvideo://https%3A…` o un enlace tal
+    cual → el enlace."""
+    text = raw.strip()
+    if text.lower().startswith("linvideo:"):
+        text = text[len("linvideo:"):]
+        if text.startswith("//"):
+            text = text[2:]
+        if text.lower().startswith(("http%3a", "https%3a")):
+            text = urllib.parse.unquote(text)
+    return text if text.startswith(("http://", "https://")) else None

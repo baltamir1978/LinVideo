@@ -4,28 +4,32 @@ Versión para Linux de **AppVideo** (macOS), escrita **desde cero en Python**, n
 a las apps de Linux (pila, `.deb`, dónde se prueba, la bandeja) está en el `CLAUDE.md` de la
 carpeta de proyectos; aquí va lo propio de esta.
 
-## Estado (21-oct-2026)
+## Estado (6-nov-2026)
 
-Es la **piloto de Linux**: con ella se prueba todo de una vez (interfaz GTK 4, GStreamer,
-procesos externos y el `.deb`) antes de LinBackup y LinRadio.
+**Ya en Debian 13 (Acer de Bruno), con la ventana hecha** (0.2.0):
+- **Ventana GTK 4 + libadwaita** (`linvideo/ui/`): pestañas Descargar y Buscar, cola con
+  descargas simultáneas (`queue.py`, sin GTK y con pruebas), barra del lote visible desde las
+  dos pestañas, contador en la pestaña, registro de yt-dlp por fila, reintentar, abrir y
+  mostrar en la carpeta, recorte, «Formatos…», arrastrar enlaces, aviso del enlace copiado,
+  Ajustes (Adw.PreferencesDialog), aviso legal al primer arranque, recuperar la cola pendiente
+  con una casilla por descarga, aviso al cerrar con descargas en marcha, atajos (Ctrl+Intro,
+  Ctrl+Mayús+V, Ctrl+Mayús+O, Ctrl+F, Ctrl+,).
+- **Vista previa** en ventana propia: `playbin3` + `gtk4paintablesink`. Probada con YouTube.
+- `preview_check.py` **probado en Debian**: «arrancó en 1,3 s (320×240)».
+- `.desktop` con `x-scheme-handler/linvideo`, icono SVG, metainfo y las dependencias de GTK y
+  GStreamer en el `control`. Una sola instancia (`Gio.Application`): un enlace `linvideo:`
+  abierto con la app ya abierta se añade a esa ventana.
+- Sin argumentos, `--gui` o sólo enlaces `linvideo:` → ventana; cualquier otro argumento →
+  consola, como antes.
 
-**Hecho y probado en el Mac:** el núcleo y el modo consola, el `.deb` y 100 pruebas.
-- Descargas: vídeo, MP3 con portada, GIF, recorte y cancelación con Ctrl-C (código 130, sin
-  procesos colgados, el `.part` se queda para reanudar).
-- Búsqueda en las 19 webs: contestan todas igual que en AppVideo.
-- `--formats`, `--update`, `--clean-name`, `--prefs`, `--tools`, `--pending`, `--legal`.
-
-**Escrito pero sin probar:** la comprobación de la vista previa con GStreamer
-(`preview_check.py`), porque en el Mac no hay GStreamer.
-
-**Falta:**
-- **La ventana** (GTK 4 + libadwaita): pestañas Descargar y Buscar, cola con descargas
-  simultáneas, Ajustes, aviso legal al primer arranque, recuperar la cola pendiente.
-- **Lo que llega con la ventana**: el `.desktop` (con `x-scheme-handler/linvideo`), el icono y
-  las dependencias de GTK y GStreamer en el `control`.
-- **Probarlo en Debian de verdad.**
+**Pendiente de probar a mano:** el arrastre desde Firefox/Chrome y los enlaces `linvideo:`
+desde el navegador.
 
 ## Cómo se prueba
+
+La ventana necesita PyGObject, que no está en el `.venv` (se instala con apt). Se arranca con
+el Python del sistema: `python3 -m linvideo`. Para probarla sin tocar los ajustes de verdad,
+las mismas variables XDG de abajo.
 
 ```sh
 .venv/bin/pytest && .venv/bin/mypy          # el entorno virtual está en .gitignore

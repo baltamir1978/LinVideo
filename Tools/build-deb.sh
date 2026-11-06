@@ -25,10 +25,20 @@ rm -rf "$ROOT" "build/$NAME.deb"
 mkdir -p "$ROOT/DEBIAN" "$ROOT/usr/bin" "$ROOT/usr/lib/linvideo" "$ROOT/usr/share/doc/linvideo"
 
 # El código, sin cachés ni basura del Mac.
-mkdir -p "$ROOT/usr/lib/linvideo/linvideo"
+mkdir -p "$ROOT/usr/lib/linvideo/linvideo/ui"
 for f in linvideo/*.py; do
     install -m 644 "$f" "$ROOT/usr/lib/linvideo/linvideo/"
 done
+for f in linvideo/ui/*.py; do
+    install -m 644 "$f" "$ROOT/usr/lib/linvideo/linvideo/ui/"
+done
+
+# Lo que hace que aparezca entre las aplicaciones: el .desktop (también abre los enlaces
+# linvideo:), el icono y la ficha para el centro de software.
+APP_ID="io.github.baltamir1978.LinVideo"
+install -D -m 644 "data/$APP_ID.desktop" "$ROOT/usr/share/applications/$APP_ID.desktop"
+install -D -m 644 "data/$APP_ID.svg" "$ROOT/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
+install -D -m 644 "data/$APP_ID.metainfo.xml" "$ROOT/usr/share/metainfo/$APP_ID.metainfo.xml"
 
 # El lanzador usa el Python del sistema (el de Debian 13 es el 3.13).
 cat > "$ROOT/usr/bin/linvideo" <<'EOF'
@@ -73,7 +83,9 @@ Version: $FULL
 Section: video
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.11), ffmpeg
+Depends: python3 (>= 3.11), ffmpeg, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5),
+ gir1.2-gstreamer-1.0, gir1.2-gst-plugins-base-1.0, gstreamer1.0-plugins-good,
+ gstreamer1.0-plugins-bad, gstreamer1.0-libav, gstreamer1.0-gtk4
 Suggests: yt-dlp
 Installed-Size: $SIZE
 Maintainer: Bruno Altamirano <baltamir1978@users.noreply.github.com>
@@ -81,7 +93,8 @@ Homepage: https://github.com/baltamir1978/LinVideo
 Description: descargas de vídeo y audio con yt-dlp, con buscador
  Descarga vídeo en MP4 y audio en MP3 con la máxima calidad desde YouTube y
  más de mil webs, con buscador integrado en una veintena de ellas, recorte por
- tiempo, GIF y errores explicados. Por ahora sólo en modo consola: linvideo --help
+ tiempo, GIF, vista previa y errores explicados. Ventana GTK 4 y modo consola
+ (linvideo --help).
  .
  Mantiene su propia copia de yt-dlp, que se actualiza sola; la del paquete de
  Debian va siempre atrasada.

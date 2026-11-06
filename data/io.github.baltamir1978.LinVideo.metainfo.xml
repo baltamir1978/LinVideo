@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.baltamir1978.LinVideo</id>
+  <name>LinVideo</name>
+  <summary>Descarga vídeo y audio con yt-dlp, con buscador</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="io.github.baltamir1978"><name>Bruno Altamirano</name></developer>
+  <description>
+    <p>Descarga vídeo en MP4 y audio en MP3 con la máxima calidad desde YouTube y más de mil
+    webs, con buscador integrado, vista previa, recorte por tiempo y GIF.</p>
+  </description>
+  <launchable type="desktop-id">io.github.baltamir1978.LinVideo.desktop</launchable>
+  <url type="homepage">https://github.com/baltamir1978/LinVideo</url>
+  <content_rating type="oars-1.1"/>
+</component>

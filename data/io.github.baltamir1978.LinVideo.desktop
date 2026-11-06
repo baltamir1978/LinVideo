@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=LinVideo
+GenericName=Descargador de vídeo
+Comment=Descarga vídeo en MP4 y audio en MP3 desde YouTube y más de mil webs
+Exec=linvideo --gui %U
+Icon=io.github.baltamir1978.LinVideo
+Terminal=false
+Categories=AudioVideo;Video;GTK;
+Keywords=youtube;video;audio;mp3;mp4;yt-dlp;descargar;
+MimeType=x-scheme-handler/linvideo;
+StartupNotify=true
+DBusActivatable=false
+SingleMainWindow=true

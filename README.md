@@ -7,8 +7,9 @@ en claro. Funciona sobre [yt-dlp](https://github.com/yt-dlp/yt-dlp) y FFmpeg.
 Versión para Linux de [AppVideo](https://github.com/baltamir1978/AppVideo), la app de macOS. No es
 un port: se escribe desde cero en Python, con la app original como especificación.
 
-**Estado (21-oct-2026): funciona el modo consola.** La ventana (GTK 4 + libadwaita) todavía no
-existe.
+**Estado (6-nov-2026): ventana GTK 4 + libadwaita y modo consola.** Pestañas Descargar y
+Buscar, cola con descargas simultáneas, vista previa con GStreamer, «Formatos…», recorte y
+Ajustes.
 
 ## Instalar en Debian
 
@@ -18,7 +19,7 @@ sudo apt install ./build/linvideo_*_all.deb
 linvideo --update                           # baja su propia copia de yt-dlp
 ```
 
-El paquete sólo depende de `python3` y `ffmpeg`. yt-dlp no se toma de apt, que va siempre
+El paquete depende de `python3`, `ffmpeg`, GTK 4, libadwaita y GStreamer (todo de apt). yt-dlp no se toma de apt, que va siempre
 atrasado: LinVideo mantiene su propia copia en `~/.local/share/linvideo/bin` y la actualiza sin
 permisos de root.
 
