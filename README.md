@@ -4,6 +4,11 @@ Descarga vídeo en MP4 y audio en MP3 con la máxima calidad desde YouTube y má
 con buscador integrado en una veintena de ellas, recorte por tiempo, GIF y errores explicados
 en claro. Funciona sobre [yt-dlp](https://github.com/yt-dlp/yt-dlp) y FFmpeg.
 
+<p align="center">
+  <img src="docs/capturas/linvideo-buscar.webp" width="420" alt="Buscar en YouTube con vista previa">
+  <img src="docs/capturas/linvideo-descargar.webp" width="420" alt="Las cinco modalidades de descarga">
+</p>
+
 Versión para Linux de [AppVideo](https://github.com/baltamir1978/AppVideo), la app de macOS. No es
 un port: se escribe desde cero en Python, con la app original como especificación.
 
